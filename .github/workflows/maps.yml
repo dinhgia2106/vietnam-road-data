@@ -1,0 +1,76 @@
+# Rebuilds the map packs every day and publishes them, so that a car can fetch just the parts that changed. See README.md.
+name: maps
+on:
+  schedule:
+    - cron: '17 4 * * *'  # 11:17 in Vietnam, some hours after Geofabrik has published the data of the day before
+  workflow_dispatch:
+
+permissions:
+  contents: write  # one line a day in history.csv, see below
+  pages: write
+  id-token: write
+
+concurrency:
+  group: maps
+
+jobs:
+  maps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install osmium==4.4.0
+      - id: pages
+        uses: actions/configure-pages@v5
+
+      - name: Fetch the map of Vietnam
+        run: |
+          mkdir -p work old site
+          cd work
+          curl -fsSLO --retry 4 --retry-delay 60 https://download.geofabrik.de/asia/vietnam-latest.osm.pbf
+          curl -fsSLO --retry 4 https://download.geofabrik.de/asia/vietnam-latest.osm.pbf.md5
+          md5sum -c vietnam-latest.osm.pbf.md5
+
+      - name: Pack
+        run: |
+          python pack.py work/vietnam-latest.osm.pbf site/roads.bin
+          python rules.py work/vietnam-latest.osm.pbf site/rules.bin
+
+      # Any answer but "here it is" and "there is none yet" stops the run, and the cars keep what they have.
+      - name: Compare with what is published
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
+        run: |
+          set -o pipefail
+          for f in roads.bin rules.bin; do
+            code=$(curl -sSL --retry 4 -o "old/$f" -w '%{http_code}' "$SITE/$f")
+            case "$code" in
+              200) python check.py "site/$f" "old/$f" | tee -a work/report.txt ;;
+              404) python check.py "site/$f" | tee -a work/report.txt ;;
+              *) echo "the server answered $code for $f"; exit 1 ;;
+            esac
+          done
+          cat work/report.txt >> "$GITHUB_STEP_SUMMARY"
+          echo 'Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, ODbL.' > site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: publish
+        uses: actions/deploy-pages@v4
+
+      # GitHub switches off scheduled runs of a public repository after 60 days without a commit. This keeps them going.
+      - name: Note what was published
+        run: |
+          sed "s/^/$(date -u +%F),/" work/report.txt >> history.csv
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add history.csv
+          git commit -m "Map data of $(date -u +%F)"
+          git push

@@ -1,0 +1,35 @@
+{
+  "about": "Streets where the authorities forbid stopping or parking, copied from official documents that name the street, the stretch and the time. rules.py puts them on the map. News articles are not enough. Look every entry up again before use_until, after that day it is no longer used.",
+  "documents": [
+    {
+      "number": "482/TB-SXD",
+      "issuer": "Sở Xây dựng tỉnh Quảng Ngãi",
+      "title": "Thông báo về phương án tổ chức giao thông đường bộ trên địa bàn phường Cẩm Thành và phường Trương Quang Trọng, tỉnh Quảng Ngãi",
+      "url": "https://sxd.quangngai.gov.vn/upload/2006772/20260815/482_TB-SXD_b77af.pdf",
+      "issued": "2026-08-15",
+      "valid_from": "2026-08-15",
+      "checked": "2026-12-26",
+      "use_until": "2027-06-30",
+      "notes": "Even days: no parking on the side with even house numbers, odd days on the side with odd ones (calendar days). Left out: rules for trucks and commercial cars only, and the bays in front of two schools, because the document gives no stretch for them.",
+      "area": [15.095, 108.765, 15.165, 108.835],
+      "rules": [
+        {"street": "Phan Đình Phùng", "from": "Nguyễn Tự Tân", "to": "Hùng Vương", "rule": "no_parking"},
+        {"street": "Hùng Vương", "from": "Phan Đình Phùng", "to": "Phan Bội Châu", "rule": "no_parking"},
+        {"street": "Võ Tùng", "from": "Cẩm Thành", "to": "Lê Trung Đình", "rule": "no_parking"},
+        {"street": "Lê Đình Cẩn", "rule": "no_parking"},
+        {"street": "Lý Tự Trọng", "rule": "no_parking"},
+        {"street": "Phan Bội Châu", "from": "Trần Hưng Đạo", "to": "Hùng Vương", "heading": 0, "rule": "no_parking"},
+        {"street": "Phan Chu Trinh", "from": "Phan Đình Phùng", "to": "Hùng Vương", "heading": 90, "rule": "no_parking"},
+        {"street": "Nguyễn Nghiêm", "from": "Ngô Quyền", "to": "Nguyễn Bá Loan", "heading": 90, "rule": "no_parking"},
+        {"street": "Phan Đình Phùng", "from": "Quang Trung", "to": "Nguyễn Tự Tân", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Phan Đình Phùng", "from": "Phan Chu Trinh", "to": "Lê Lợi", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Trần Hưng Đạo", "from": "Quang Trung", "to": "Nguyễn Nghiêm", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Phan Chu Trinh", "from": "Phan Đình Phùng", "to": "Trần Hưng Đạo", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Phan Bội Châu", "from": "Hùng Vương", "to": "Nguyễn Tự Tân", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Nguyễn Nghiêm", "from": "Nguyễn Du", "to": "Nguyễn Bá Loan", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Nguyễn Nghiêm", "from": "Ngô Quyền", "to": "Trần Hưng Đạo", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"},
+        {"street": "Nguyễn Du", "from": "Bà Triệu", "to": "Lê Thánh Tôn", "rule": "no_parking", "odd": "Odd days of each month", "even": "Even days of each month"}
+      ]
+    }
+  ]
+}
